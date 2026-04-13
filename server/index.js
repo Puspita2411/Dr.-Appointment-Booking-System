@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const path = require('path');
 
 dotenv.config();
 
@@ -22,6 +23,19 @@ app.use('/api/payment', require('./routes/paymentRoutes'));
 
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', message: 'Dr. Appointment API is running' }));
+
+// Serve frontend in production
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../client/dist')));
+
+  app.get('*', (req, res) => {
+    res.sendFile(path.resolve(__dirname, '../client/dist', 'index.html'));
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.send('API is running...');
+  });
+}
 
 // Error middleware
 app.use(require('./middleware/errorMiddleware'));

@@ -7,7 +7,9 @@
     "client": "cd client && npm run dev",
     "dev": "npm run server & npm run client",
     "seed": "cd server && npm run seed",
-    "install-all": "cd server && npm install && cd ../client && npm install"
+    "install-all": "cd server && npm install && cd ../client && npm install",
+    "build": "npm run install-all && cd client && npm run build",
+    "start": "cd server && npm start"
   },
   "keywords": ["doctor", "appointment", "ai", "healthcare", "react", "nodejs"],
   "license": "MIT"
