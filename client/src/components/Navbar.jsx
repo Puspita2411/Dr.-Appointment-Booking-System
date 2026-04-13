@@ -1,11 +1,13 @@
 import React, { useState, useRef } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { getInitials } from '../utils/api';
 import toast from 'react-hot-toast';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [dropdown, setDropdown] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -44,6 +46,25 @@ export default function Navbar() {
         </ul>
 
         <div className="navbar-right">
+          <button 
+            onClick={toggleTheme} 
+            className="theme-toggle-btn" 
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              fontSize: '1.2rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '0.5rem',
+              color: 'var(--text-primary)'
+            }}
+          >
+            {theme === 'light' ? '🌙' : '☀️'}
+          </button>
+          
           {user ? (
             <div className="navbar-dropdown">
               <div className="navbar-avatar" onClick={() => setDropdown(!dropdown)} id="user-avatar-btn">
